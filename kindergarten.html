@@ -283,8 +283,9 @@
   }
   .dl-icon{
     width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;
-    border:1px solid var(--border); margin-bottom:6px;
+    border:1px solid var(--border); margin-bottom:6px; overflow:hidden;
   }
+  .dl-icon img{width:100%; height:100%; object-fit:contain; border-radius:12px;}
   .dl-card.teacher .dl-icon{background:var(--accent-soft); color:var(--accent); border-color:transparent;}
   .dl-card.parent .dl-icon{background:var(--accent-2-soft); color:var(--accent-2); border-color:transparent;}
   .dl-card h3{font-family:var(--font-display); font-size:1.35rem;}
@@ -440,7 +441,7 @@
       <div class="overview">
         <div>
           <p><strong>The problem.</strong> Paper registers, WhatsApp groups and scattered spreadsheets make it hard for schools to keep records accurate and for parents to know what their child did today.</p>
-          <p><strong>The solution.</strong> A single system with three connected parts: administrators manage the school on the web, teachers record the day from their phones, and parents see updates the moment they happen.</p>
+          <p><strong>The solution.</strong> A single system with three connected parts: administrators manage the school from the web or phone, teachers record the day from their phones, and parents see updates the moment they happen.</p>
           <p><strong>Web and mobile, in sync.</strong> Everything a teacher enters in the app appears in the admin portal and in the parent app — no double entry, no lost notes.</p>
         </div>
         <div class="facts">
@@ -457,20 +458,21 @@
   <section id="platforms">
     <div class="wrap">
       <div class="section-head">
-        <h2>Three apps, one system</h2>
+        <h2>Three interfaces, one system</h2>
         <p>Each role gets an interface built around what they actually need to do.</p>
       </div>
       <div class="platforms">
         <article class="platform web">
           <div class="tag">Web</div>
           <h3>Admin web portal</h3>
-          <p>The control centre for school management, used from any browser on desktop or tablet.</p>
+          <p>The control centre for school management, used from a browser on desktop, tablet or phone.</p>
           <ul>
             <li>Student admission and profiles</li>
             <li>Class and teacher management</li>
+            <li>Role-based dashboards for admin, teacher and parent</li>
             <li>Attendance and reports</li>
             <li>Fee tracking and receipts</li>
-            <li>Announcements and events</li>
+            <li>Announcements, events and calendar</li>
           </ul>
         </article>
         <article class="platform teacher">
@@ -479,9 +481,9 @@
           <p>Fast, tap-friendly tools for the classroom so paperwork never gets in the way of teaching.</p>
           <ul>
             <li>One-tap daily attendance</li>
-            <li>Daily activity and meal notes</li>
+            <li>Daily activity notes</li>
             <li>Share photos with parents</li>
-            <li>Homework and notices</li>
+            <li>Class notices and homework</li>
             <li>Direct messages to parents</li>
           </ul>
         </article>
@@ -492,8 +494,9 @@
           <ul>
             <li>Daily attendance and activity feed</li>
             <li>Photos from the classroom</li>
-            <li>Fee dues and payment history</li>
+            <li>Fee dues and fee history</li>
             <li>School announcements and events</li>
+            <li>Instant notifications for updates and notices</li>
             <li>Chat with the class teacher</li>
           </ul>
         </article>
@@ -506,17 +509,16 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Screenshots</h2>
-        <p>Tap any screenshot to view it full size.</p>
+        <p>Tap any screenshot to view it full size. The Web portal tab includes role-based views; the Admin tab shows the portal's mobile screens.</p>
       </div>
 
       <div class="tabs" role="tablist" aria-label="Screenshot category">
         <button class="tab" role="tab" aria-selected="true" data-target="g-web">Web portal</button>
         <button class="tab" role="tab" aria-selected="false" data-target="g-teacher">Teacher app</button>
         <button class="tab" role="tab" aria-selected="false" data-target="g-parent">Parent app</button>
-        <button class="tab" role="tab" aria-selected="false" data-target="g-admin">Admin</button>
+        <button class="tab" role="tab" aria-selected="false" data-target="g-admin">Admin portal (mobile)</button>
       </div>
 
-      <!-- Web: add images/web-1.png ... web-6.png -->
       <div class="gallery landscape active" id="g-web">
         <button class="shot" data-full="images/Web_Admin_Dashboard.png" data-caption="Web portal · Admin Dashboard">
           <img src="images/Web_Admin_Dashboard.png" alt="Web portal Admin dashboard" loading="lazy">
@@ -553,22 +555,22 @@
       <!-- Teacher app -->
       <div class="gallery portrait" id="g-teacher">
         <button class="shot" data-full="images/mobile/teacher_home.jpg" data-caption="Teacher app · Home">
-          <img src="images/mobile/teacher_home.jpg" alt="Teacher app home" loading="lazy">
+          <img src="images/mobile/teacher_home.jpg" alt="Teacher app home">
           <span class="cap">Home</span>
           <span class="empty"><b>Home</b><code>images/mobile/teacher_home.jpg</code></span>
         </button>
         <button class="shot" data-full="images/mobile/teacher_student_attendance.jpg" data-caption="Teacher app · Student attendance">
-          <img src="images/mobile/teacher_student_attendance.jpg" alt="Teacher app student attendance" loading="lazy">
+          <img src="images/mobile/teacher_student_attendance.jpg" alt="Teacher app student attendance">
           <span class="cap">Student attendance</span>
           <span class="empty"><b>Student attendance</b><code>images/mobile/teacher_student_attendance.jpg</code></span>
         </button>
         <button class="shot" data-full="images/mobile/Teacher_new_activity.jpg" data-caption="Teacher app · New activity">
-          <img src="images/mobile/Teacher_new_activity.jpg" alt="Teacher app new activity" loading="lazy">
+          <img src="images/mobile/Teacher_new_activity.jpg" alt="Teacher app new activity">
           <span class="cap">New activity</span>
           <span class="empty"><b>New activity</b><code>images/mobile/Teacher_new_activity.jpg</code></span>
         </button>
         <button class="shot" data-full="images/mobile/teacher_chat.jpg" data-caption="Teacher app · Chat">
-          <img src="images/mobile/teacher_chat.jpg" alt="Teacher app chat" loading="lazy">
+          <img src="images/mobile/teacher_chat.jpg" alt="Teacher app chat">
           <span class="cap">Chat</span>
           <span class="empty"><b>Chat</b><code>images/mobile/teacher_chat.jpg</code></span>
         </button>
@@ -577,41 +579,41 @@
       <!-- Parent app -->
       <div class="gallery portrait" id="g-parent">
         <button class="shot" data-full="images/mobile/parent_home.jpg" data-caption="Parent app · Home">
-          <img src="images/mobile/parent_home.jpg" alt="Parent app home" loading="lazy">
+          <img src="images/mobile/parent_home.jpg" alt="Parent app home">
           <span class="cap">Home</span>
           <span class="empty"><b>Home</b><code>images/mobile/parent_home.jpg</code></span>
         </button>
         <button class="shot" data-full="images/mobile/parent_attenance.jpg" data-caption="Parent app · Attendance">
-          <img src="images/mobile/parent_attenance.jpg" alt="Parent app attendance" loading="lazy">
+          <img src="images/mobile/parent_attenance.jpg" alt="Parent app attendance">
           <span class="cap">Attendance</span>
           <span class="empty"><b>Attendance</b><code>images/mobile/parent_attenance.jpg</code></span>
         </button>
         <button class="shot" data-full="images/mobile/parent_events.jpg" data-caption="Parent app · Events">
-          <img src="images/mobile/parent_events.jpg" alt="Parent app events" loading="lazy">
+          <img src="images/mobile/parent_events.jpg" alt="Parent app events">
           <span class="cap">Events</span>
           <span class="empty"><b>Events</b><code>images/mobile/parent_events.jpg</code></span>
         </button>
         <button class="shot" data-full="images/mobile/parent_fee.jpg" data-caption="Parent app · Fees">
-          <img src="images/mobile/parent_fee.jpg" alt="Parent app fees" loading="lazy">
+          <img src="images/mobile/parent_fee.jpg" alt="Parent app fees">
           <span class="cap">Fees</span>
           <span class="empty"><b>Fees</b><code>images/mobile/parent_fee.jpg</code></span>
         </button>
       </div>
 
-      <!-- Admin app -->
+      <!-- Admin portal (mobile) -->
       <div class="gallery portrait" id="g-admin">
         <button class="shot" data-full="images/mobile/admin_announcement.jpg" data-caption="Admin · Announcements">
-          <img src="images/mobile/admin_announcement.jpg" alt="Admin announcements" loading="lazy">
+          <img src="images/mobile/admin_announcement.jpg" alt="Admin announcements">
           <span class="cap">Announcements</span>
           <span class="empty"><b>Announcements</b><code>images/mobile/admin_announcement.jpg</code></span>
         </button>
         <button class="shot" data-full="images/mobile/admin_chat.jpg" data-caption="Admin · Chat">
-          <img src="images/mobile/admin_chat.jpg" alt="Admin chat" loading="lazy">
+          <img src="images/mobile/admin_chat.jpg" alt="Admin chat">
           <span class="cap">Chat</span>
           <span class="empty"><b>Chat</b><code>images/mobile/admin_chat.jpg</code></span>
         </button>
         <button class="shot" data-full="images/mobile/admin_fee.jpg" data-caption="Admin · Fees">
-          <img src="images/mobile/admin_fee.jpg" alt="Admin fees" loading="lazy">
+          <img src="images/mobile/admin_fee.jpg" alt="Admin fees">
           <span class="cap">Fees</span>
           <span class="empty"><b>Fees</b><code>images/mobile/admin_fee.jpg</code></span>
         </button>
@@ -624,12 +626,12 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Download the apps</h2>
-        <p>Install the app for your role. The web portal is used by school administrators and is set up per school.</p>
+        <p>Install the teacher or parent app for your role. The admin portal is browser-based and set up per school.</p>
       </div>
       <div class="downloads">
         <article class="dl-card parent">
           <div class="dl-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <img src="images/Parent_App_Icon_250.png" alt="">
           </div>
           <h3>Parent app</h3>
           <p>Follow your child's day, see photos, check fees and chat with the teacher.</p>
@@ -650,7 +652,7 @@
         </article>
         <article class="dl-card teacher">
           <div class="dl-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></svg>
+            <img src="images/Teacher_App_icon_250.png" alt="">
           </div>
           <h3>Teacher app</h3>
           <p>Take attendance, post daily reports, share photos and message parents.</p>
